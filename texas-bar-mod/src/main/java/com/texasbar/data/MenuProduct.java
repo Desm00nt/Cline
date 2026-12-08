@@ -17,22 +17,27 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 /**
- * Everything a bar can sell. The same data is used by customers (to order), by the staff (to cook)
- * and it mirrors the crafting recipes shipped in data/texasbar/recipes.
+ * Everything a bar can sell. The same data is used by customers (to order) and by the staff (to cook).
+ *
+ * <p>The ingredient lists are flattened versions of the recipes for the player: drinks are brewed step
+ * by step in a brewing stand ({@code com.texasbar.brewing.ModBrewing}), snacks are put together on the
+ * crafting table and baked in a furnace (data/texasbar/recipes). The staff does the whole chain at once.</p>
  */
 public enum MenuProduct {
-    BEER("beer", () -> ModItems.BEER.get(), 6, true, 0, 2,
-            List.of(() -> Items.WHEAT, () -> Items.WHEAT, () -> Items.GLASS_BOTTLE)),
+    // A glass bottle in the stock stands for the water bottle of the brewing recipe.
+    BEER("beer", () -> ModItems.BEER.get(), 6, true, 0, 1,
+            List.of(() -> Items.WHEAT, () -> Items.GLASS_BOTTLE)),
     NACHOS("nachos", () -> ModItems.NACHOS.get(), 5, false, 0, 2,
             List.of(() -> Items.WHEAT, () -> Items.WHEAT, () -> Items.CARROT)),
     WHISKEY("whiskey", () -> ModItems.WHISKEY.get(), 14, true, 1, 1,
-            List.of(() -> Items.WHEAT, () -> Items.WHEAT, () -> Items.GLASS_BOTTLE, () -> Items.SUGAR)),
+            List.of(() -> Items.WHEAT, () -> Items.GLASS_BOTTLE, () -> Items.BLAZE_POWDER)),
     BURGER("burger", () -> ModItems.BURGER.get(), 10, false, 1, 1,
-            List.of(() -> Items.BREAD, () -> Items.BEEF)),
+            List.of(() -> Items.BREAD, () -> Items.BEEF, () -> Items.CARROT)),
     RIBS("ribs", () -> ModItems.RIBS.get(), 18, false, 2, 1,
-            List.of(() -> Items.COOKED_PORKCHOP, () -> Items.APPLE, () -> Items.COAL)),
+            List.of(() -> Items.PORKCHOP, () -> Items.APPLE)),
     TEXAS_TEA("texas_tea", () -> ModItems.TEXAS_TEA.get(), 26, true, 3, 1,
-            List.of(() -> ModItems.WHISKEY.get(), () -> ModItems.BEER.get(), () -> Items.SUGAR));
+            List.of(() -> Items.WHEAT, () -> Items.GLASS_BOTTLE, () -> Items.GLASS_BOTTLE,
+                    () -> Items.SUGAR, () -> Items.BLAZE_POWDER));
 
     private final String id;
     private final Supplier<Item> itemSupplier;

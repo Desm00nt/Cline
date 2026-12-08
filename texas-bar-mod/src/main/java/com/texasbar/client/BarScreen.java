@@ -12,26 +12,35 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 /**
  * The management screen of a bar.
  *
- * <p>The window is 176x222 — the same height as the tallest vanilla container screens — so it fits
- * wherever the regular inventory screens fit. Layout (y from the top of the window): title and the
- * open/closed switch, the 9 stock slots, a 2x5 grid of staff/upgrade buttons with the withdraw
+ * <p>The window is 176x240. Layout (y from the top of the window): a wooden header with the title and
+ * the open/closed switch, the 9 stock slots, a 2x5 grid of staff/upgrade buttons with the withdraw
  * button in the last cell, the status line and the player inventory.</p>
+ *
+ * <p>The texture only contains the frame, the header and the separators. The slot cells are drawn by
+ * {@link #renderBg} at the positions of the real slots, so they always coincide with them.</p>
  */
 public class BarScreen extends AbstractContainerScreen<BarMenu> {
     private static final ResourceLocation TEXTURE =
             new ResourceLocation(TexasBarMod.MODID, "textures/gui/bar_menu.png");
 
-    private static final int GRID_X = 6;
-    private static final int GRID_Y = 37;
+    private static final int GRID_X = 7;
+    private static final int GRID_Y = 47;
     private static final int GRID_STEP_X = 82;
-    private static final int GRID_STEP_Y = 19;
-    private static final int BUTTON_WIDTH = 82;
-    private static final int BUTTON_HEIGHT = 18;
-    private static final int STATUS_Y = 133;
+    private static final int GRID_STEP_Y = 21;
+    private static final int BUTTON_WIDTH = 80;
+    private static final int BUTTON_HEIGHT = 20;
+    private static final int STATUS_Y = 153;
+
+    // Colours of a slot cell, the same as in the vanilla container screens.
+    private static final int SLOT_LIGHT = 0xFFFFFFFF;
+    private static final int SLOT_DARK = 0xFF373737;
+    private static final int SLOT_FILL = 0xFF8B8B8B;
+    private static final int TITLE_COLOR = 0xFFE9D8B0;
 
     private final Button[] actionButtons = new Button[BarMenu.ACTION_BUTTONS];
     private Button withdrawButton;
@@ -41,9 +50,9 @@ public class BarScreen extends AbstractContainerScreen<BarMenu> {
     public BarScreen(BarMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
         this.imageWidth = 176;
-        this.imageHeight = 222;
+        this.imageHeight = 240;
         this.titleLabelX = 8;
-        this.titleLabelY = 6;
+        this.titleLabelY = 10;
     }
 
     @Override
@@ -67,7 +76,7 @@ public class BarScreen extends AbstractContainerScreen<BarMenu> {
                 .build());
         this.openButton = this.addRenderableWidget(Button.builder(Component.empty(),
                         button -> this.clickButton(BarMenu.BTN_TOGGLE_OPEN))
-                .bounds(this.leftPos + 122, this.topPos + 2, 48, 14)
+                .bounds(this.leftPos + 121, this.topPos + 4, 48, BUTTON_HEIGHT)
                 .build());
         this.lastSignature = Integer.MIN_VALUE;
         this.refreshButtons();
@@ -141,11 +150,24 @@ public class BarScreen extends AbstractContainerScreen<BarMenu> {
     @Override
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         graphics.blit(TEXTURE, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight);
+        for (Slot slot : this.menu.slots) {
+            drawSlot(graphics, this.leftPos + slot.x - 1, this.topPos + slot.y - 1);
+        }
+    }
+
+    /** Draws one 18x18 cell; the 16x16 item area starts one pixel to the right and below. */
+    private static void drawSlot(GuiGraphics graphics, int x, int y) {
+        graphics.fill(x, y, x + 18, y + 18, SLOT_LIGHT);
+        graphics.fill(x, y, x + 18, y + 1, SLOT_DARK);
+        graphics.fill(x, y, x + 1, y + 18, SLOT_DARK);
+        graphics.fill(x + 1, y + 1, x + 17, y + 17, SLOT_FILL);
+        graphics.fill(x + 17, y, x + 18, y + 1, SLOT_FILL);
+        graphics.fill(x, y + 17, x + 1, y + 18, SLOT_FILL);
     }
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x404040, false);
+        graphics.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, TITLE_COLOR, false);
         Component status = Component.translatable("gui.texasbar.info",
                 String.valueOf(this.menu.getData(BarMenu.DATA_CASH)),
                 String.valueOf(this.menu.getData(BarMenu.DATA_REPUTATION)),

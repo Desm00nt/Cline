@@ -1,9 +1,9 @@
 {
-  "type": "minecraft:crafting_shapeless",
-  "ingredients": [
-    { "item": "minecraft:wheat" },
-    { "item": "minecraft:wheat" },
-    { "item": "minecraft:carrot" }
-  ],
-  "result": { "item": "texasbar:nachos", "count": 2 }
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "texasbar:raw_nachos"
+  },
+  "result": "texasbar:nachos",
+  "experience": 0.35,
+  "cookingtime": 100
 }

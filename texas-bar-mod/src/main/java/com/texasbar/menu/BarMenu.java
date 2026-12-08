@@ -41,6 +41,11 @@ public class BarMenu extends AbstractContainerMenu {
     public static final int BTN_WITHDRAW = ACTION_BUTTONS;
     public static final int BTN_TOGGLE_OPEN = ACTION_BUTTONS + 1;
 
+    // Positions of the slots inside the 176x240 window; the screen draws the cells at these coordinates.
+    public static final int STOCK_Y = 28;
+    public static final int INVENTORY_Y = 166;
+    public static final int HOTBAR_Y = 220;
+
     // Indices of the values synchronised to the client.
     public static final int DATA_CASH = 0;
     public static final int DATA_REPUTATION = 1;
@@ -80,15 +85,15 @@ public class BarMenu extends AbstractContainerMenu {
         this.bar = bar;
 
         for (int i = 0; i < STOCK_SIZE; i++) {
-            this.addSlot(new Slot(stock, i, 8 + i * 18, 18));
+            this.addSlot(new Slot(stock, i, 8 + i * 18, STOCK_Y));
         }
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                this.addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 144 + row * 18));
+                this.addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, INVENTORY_Y + row * 18));
             }
         }
         for (int col = 0; col < 9; col++) {
-            this.addSlot(new Slot(inventory, col, 8 + col * 18, 198));
+            this.addSlot(new Slot(inventory, col, 8 + col * 18, HOTBAR_Y));
         }
         this.addDataSlots(data);
     }

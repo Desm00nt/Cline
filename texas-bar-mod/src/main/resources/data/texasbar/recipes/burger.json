@@ -1,8 +1,9 @@
 {
-  "type": "minecraft:crafting_shapeless",
-  "ingredients": [
-    { "item": "minecraft:bread" },
-    { "item": "minecraft:beef" }
-  ],
-  "result": { "item": "texasbar:burger", "count": 1 }
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "texasbar:raw_burger"
+  },
+  "result": "texasbar:burger",
+  "experience": 0.5,
+  "cookingtime": 100
 }

@@ -1,6 +1,7 @@
 package com.texasbar;
 
 import com.mojang.logging.LogUtils;
+import com.texasbar.brewing.ModBrewing;
 import com.texasbar.entity.BarNpc;
 import com.texasbar.registry.ModBlockEntities;
 import com.texasbar.registry.ModBlocks;
@@ -13,6 +14,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
 
@@ -39,8 +41,13 @@ public class TexasBarMod {
         ModCreativeTabs.CREATIVE_TABS.register(modEventBus);
 
         modEventBus.addListener(this::registerAttributes);
+        modEventBus.addListener(this::commonSetup);
 
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+    }
+
+    private void commonSetup(final FMLCommonSetupEvent event) {
+        event.enqueueWork(ModBrewing::register);
     }
 
     private void registerAttributes(final EntityAttributeCreationEvent event) {

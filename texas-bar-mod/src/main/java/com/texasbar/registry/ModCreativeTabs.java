@@ -25,6 +25,10 @@ public class ModCreativeTabs {
                         output.accept(ModItems.NACHOS.get());
                         output.accept(ModItems.BURGER.get());
                         output.accept(ModItems.RIBS.get());
+                        output.accept(ModItems.SWEET_TEA.get());
+                        output.accept(ModItems.RAW_NACHOS.get());
+                        output.accept(ModItems.RAW_BURGER.get());
+                        output.accept(ModItems.RAW_RIBS.get());
                     })
                     .build());
 
