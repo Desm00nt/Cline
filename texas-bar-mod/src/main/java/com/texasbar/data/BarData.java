@@ -22,9 +22,10 @@ public class BarData {
     private int servedTotal;
     private int lostTotal;
 
-    private int spawnTimer = 80;
+    // All timers below are advanced once per second by BarManager, so they count seconds, not ticks.
+    private int spawnTimer = 15;
     private int serveCooldown;
-    private int productionTimer = 60;
+    private int productionTimer = 5;
     private int decayTimer;
     private int musicTimer;
     private boolean rowdyPresent;
@@ -145,30 +146,30 @@ public class BarData {
         return 2 + getLevel(UpgradeType.SEATS) * 2;
     }
 
-    /** Average number of ticks between two customers. */
-    public int getSpawnIntervalTicks() {
+    /** Average number of seconds between two customers. */
+    public int getSpawnIntervalSeconds() {
         double seconds = Math.max(3.0D, (15.0D - getLevel(UpgradeType.ADS) * 2.5D) * (1.3D - getReputation() / 200.0D));
-        return Math.max(20, (int) Math.round(seconds * 20.0D * Config.SPAWN_RATE_MULTIPLIER.get()));
+        return Math.max(3, (int) Math.round(seconds * Config.SPAWN_RATE_MULTIPLIER.get()));
     }
 
     public boolean tickSpawnTimer() {
         if (--this.spawnTimer > 0) {
             return false;
         }
-        this.spawnTimer = getSpawnIntervalTicks();
+        this.spawnTimer = getSpawnIntervalSeconds();
         return true;
     }
 
     /** Shortens a pending production cycle so that newly hired staff start working quickly. */
     public void clampProductionTimer(int seconds) {
-        this.productionTimer = Math.min(this.productionTimer, Math.max(20, seconds * 20));
+        this.productionTimer = Math.min(this.productionTimer, Math.max(2, seconds));
     }
 
     public boolean tickProductionTimer(int seconds) {
         if (--this.productionTimer > 0) {
             return false;
         }
-        this.productionTimer = Math.max(20, seconds * 20);
+        this.productionTimer = Math.max(2, seconds);
         return true;
     }
 
