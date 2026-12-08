@@ -14,29 +14,34 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
 /**
- * The management screen of a bar: the stock on top, a 2x5 grid of staff/upgrade buttons with the
- * withdraw button in the last cell, a status line and the player inventory.
+ * The management screen of a bar.
+ *
+ * <p>The window is 176x222 — the same height as the tallest vanilla container screens — so it fits
+ * wherever the regular inventory screens fit. Layout (y from the top of the window): title and the
+ * open/closed switch, the 9 stock slots, a 2x5 grid of staff/upgrade buttons with the withdraw
+ * button in the last cell, the status line and the player inventory.</p>
  */
 public class BarScreen extends AbstractContainerScreen<BarMenu> {
     private static final ResourceLocation TEXTURE =
             new ResourceLocation(TexasBarMod.MODID, "textures/gui/bar_menu.png");
 
     private static final int GRID_X = 6;
-    private static final int GRID_Y = 38;
+    private static final int GRID_Y = 37;
     private static final int GRID_STEP_X = 82;
-    private static final int GRID_STEP_Y = 21;
+    private static final int GRID_STEP_Y = 19;
     private static final int BUTTON_WIDTH = 82;
-    private static final int BUTTON_HEIGHT = 20;
-    private static final int STATUS_Y = 146;
+    private static final int BUTTON_HEIGHT = 18;
+    private static final int STATUS_Y = 133;
 
     private final Button[] actionButtons = new Button[BarMenu.ACTION_BUTTONS];
     private Button withdrawButton;
     private Button openButton;
+    private int lastSignature = Integer.MIN_VALUE;
 
     public BarScreen(BarMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
         this.imageWidth = 176;
-        this.imageHeight = 240;
+        this.imageHeight = 222;
         this.titleLabelX = 8;
         this.titleLabelY = 6;
     }
@@ -44,6 +49,9 @@ public class BarScreen extends AbstractContainerScreen<BarMenu> {
     @Override
     protected void init() {
         super.init();
+        // Keep the whole window on screen when the game window is smaller than the default layout expects.
+        this.leftPos = Math.max(0, (this.width - this.imageWidth) / 2);
+        this.topPos = Math.max(0, (this.height - this.imageHeight) / 2);
         for (int i = 0; i < this.actionButtons.length; i++) {
             final int id = i;
             this.actionButtons[i] = this.addRenderableWidget(Button.builder(Component.empty(),
@@ -61,6 +69,7 @@ public class BarScreen extends AbstractContainerScreen<BarMenu> {
                         button -> this.clickButton(BarMenu.BTN_TOGGLE_OPEN))
                 .bounds(this.leftPos + 122, this.topPos + 2, 48, 14)
                 .build());
+        this.lastSignature = Integer.MIN_VALUE;
         this.refreshButtons();
     }
 
@@ -77,7 +86,17 @@ public class BarScreen extends AbstractContainerScreen<BarMenu> {
         this.refreshButtons();
     }
 
+    /** Updates the button labels and tooltips, but only when one of the bar numbers has changed. */
     private void refreshButtons() {
+        int signature = 1;
+        for (int i = 0; i < BarMenu.DATA_COUNT; i++) {
+            signature = signature * 31 + this.menu.getData(i);
+        }
+        if (signature == this.lastSignature) {
+            return;
+        }
+        this.lastSignature = signature;
+
         StaffType[] staffTypes = StaffType.values();
         for (int i = 0; i < staffTypes.length; i++) {
             StaffType type = staffTypes[i];
@@ -109,6 +128,8 @@ public class BarScreen extends AbstractContainerScreen<BarMenu> {
         this.withdrawButton.active = this.menu.getData(BarMenu.DATA_CASH) > 0;
         boolean open = this.menu.getData(BarMenu.DATA_OPEN) != 0;
         this.openButton.setMessage(Component.translatable(open ? "gui.texasbar.open" : "gui.texasbar.closed"));
+        this.openButton.setTooltip(Tooltip.create(
+                Component.translatable(open ? "gui.texasbar.toggle_open" : "gui.texasbar.toggle_closed")));
     }
 
     private static Component costLine(boolean maxed, int cost) {

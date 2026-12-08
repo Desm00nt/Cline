@@ -107,7 +107,7 @@ public final class BarManager {
         syncStaff(level, bar, staffPresent, npcs);
 
         if (customers.size() < bar.getCapacity() && bar.tickSpawnTimer()) {
-            spawnCustomer(level, bar);
+            spawnCustomer(level, bar, customers);
         }
 
         tickProduction(level, bar, blockEntity);
@@ -232,7 +232,7 @@ public final class BarManager {
 
     // ------------------------------------------------------------------ customers
 
-    private static void spawnCustomer(ServerLevel level, BarData bar) {
+    private static void spawnCustomer(ServerLevel level, BarData bar, List<BarNpc> customers) {
         BlockPos pos = bar.getPos();
         Direction facing = facingOf(level, pos);
         RandomSource random = level.getRandom();
@@ -250,26 +250,55 @@ public final class BarManager {
             int patience = (40 + 10 * bar.getStaff(StaffType.WAITER)) * 20;
             BarNpc npc = new BarNpc(ModEntities.BAR_NPC.get(), level);
             npc.moveTo(spawn.getX() + 0.5D, spawn.getY(), spawn.getZ() + 0.5D, random.nextFloat() * 360.0F, 0.0F);
-            npc.initCustomer(pos, serviceSpot(level, bar, facing), rowdy, patience, random.nextInt(BarNpc.NAME_COUNT));
+            npc.initCustomer(pos, serviceSpot(level, bar, facing, customers), rowdy, patience,
+                    random.nextInt(BarNpc.NAME_COUNT));
             if (level.addFreshEntity(npc)) {
                 return;
             }
         }
     }
 
-    /** A spot in front of the counter where the customer waits for his order. */
-    private static Vec3 serviceSpot(ServerLevel level, BarData bar, Direction facing) {
+    /**
+     * A free spot in front of the counter where the customer waits for his order. The spots form a
+     * 4x3 grid, and the one farthest from the other customers is taken, so that guests (and the text
+     * above their heads) do not end up on top of each other.
+     */
+    private static Vec3 serviceSpot(ServerLevel level, BarData bar, Direction facing, List<BarNpc> customers) {
         BlockPos pos = bar.getPos();
         RandomSource random = level.getRandom();
         Direction side = facing.getClockWise();
+        Vec3 best = null;
+        double bestScore = -1.0D;
+        for (int row = 0; row < 3; row++) {
+            for (int column = 0; column < 4; column++) {
+                double forward = 1.4D + row * 1.1D;
+                double lateral = (column - 1.5D) * 1.2D;
+                double x = pos.getX() + 0.5D + facing.getStepX() * forward + side.getStepX() * lateral;
+                double z = pos.getZ() + 0.5D + facing.getStepZ() * forward + side.getStepZ() * lateral;
+                BlockPos standable = findStandable(level, BlockPos.containing(x, pos.getY(), z));
+                if (standable == null) {
+                    continue;
+                }
+                Vec3 candidate = new Vec3(standable.getX() + 0.5D, standable.getY(), standable.getZ() + 0.5D);
+                double nearest = 4.0D;
+                for (BarNpc npc : customers) {
+                    nearest = Math.min(nearest, candidate.distanceTo(npc.getDestination()));
+                }
+                double score = nearest + random.nextDouble() * 0.5D;
+                if (score > bestScore) {
+                    bestScore = score;
+                    best = candidate;
+                }
+            }
+        }
+        if (best != null) {
+            return best;
+        }
+        // Nothing standable in front of the counter: aim at a random position there.
         double forward = 1.3D + random.nextDouble() * 0.9D;
         double lateral = (random.nextDouble() - 0.5D) * 2.6D;
         double x = pos.getX() + 0.5D + facing.getStepX() * forward + side.getStepX() * lateral;
         double z = pos.getZ() + 0.5D + facing.getStepZ() * forward + side.getStepZ() * lateral;
-        BlockPos standable = findStandable(level, BlockPos.containing(x, pos.getY(), z));
-        if (standable != null) {
-            return new Vec3(standable.getX() + 0.5D, standable.getY(), standable.getZ() + 0.5D);
-        }
         return new Vec3(x, pos.getY(), z);
     }
 

@@ -242,7 +242,7 @@ def counter_top():
 
 
 def bar_menu():
-    width, height = 176, 240
+    width, height = 176, 222
     panel = (198, 198, 198, 255)
     light = (255, 255, 255, 255)
     dark = (85, 85, 85, 255)
@@ -273,17 +273,17 @@ def bar_menu():
     # Player inventory.
     for row in range(3):
         for col in range(9):
-            slot(7 + col * 18, 157 + row * 18)
+            slot(7 + col * 18, 143 + row * 18)
     for col in range(9):
-        slot(7 + col * 18, 215)
+        slot(7 + col * 18, 197)
 
     # Separator above the player inventory.
     for x in range(6, width - 6):
-        pixels[142][x] = dark
-        pixels[143][x] = light
+        pixels[141][x] = dark
+        pixels[142][x] = light
     # Header underline.
     for x in range(6, width - 6):
-        pixels[36][x] = (170, 170, 170, 255)
+        pixels[35][x] = (170, 170, 170, 255)
     return width, height, pixels
 
 

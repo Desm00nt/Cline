@@ -183,6 +183,11 @@ public class BarNpc extends Villager {
         return Component.translatable("name.texasbar." + this.nameIndex);
     }
 
+    /** Where this NPC is heading: the spot in front of the counter, or the way out. */
+    public Vec3 getDestination() {
+        return new Vec3(this.targetX, this.targetY, this.targetZ);
+    }
+
     // ------------------------------------------------------------------ AI
 
     @Override

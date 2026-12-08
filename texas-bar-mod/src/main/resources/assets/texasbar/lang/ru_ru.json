@@ -31,9 +31,9 @@
   "entity.texasbar.staff.cook": "Повар %s",
   "entity.texasbar.staff.waiter": "Официант %s",
   "entity.texasbar.staff.bouncer": "Вышибала %s",
-  "entity.texasbar.rowdy": "Дебошир! ПКМ — вышвырнуть",
-  "entity.texasbar.customer.arriving": "%s идёт в бар",
-  "entity.texasbar.customer.wants": "%s хочет: %s ($%s)",
+  "entity.texasbar.rowdy": "Дебошир! (ПКМ)",
+  "entity.texasbar.customer.arriving": "%s идёт",
+  "entity.texasbar.customer.wants": "%s: %s $%s",
   "entity.texasbar.customer.party": "%s тусит",
   "entity.texasbar.customer.leaving": "%s уходит",
 
@@ -42,6 +42,8 @@
   "gui.texasbar.withdraw": "Снять всё",
   "gui.texasbar.open": "Открыт",
   "gui.texasbar.closed": "Закрыт",
+  "gui.texasbar.toggle_open": "Сейчас открыт. Нажмите, чтобы закрыть бар",
+  "gui.texasbar.toggle_closed": "Сейчас закрыт. Нажмите, чтобы открыть бар",
   "gui.texasbar.cost": "Цена: $%s",
   "gui.texasbar.maxed": "Максимум",
 
@@ -67,6 +69,8 @@
 
   "message.texasbar.bar_opened": "Ваш техасский бар открыт!",
   "message.texasbar.bar_closed": "Бар закрыт.",
+  "message.texasbar.bar_built": "Бар построен! Стойка — в трёх блоках перед вами. ПКМ по ней открывает меню.",
+  "message.texasbar.build_failed": "Не удалось поставить барную стойку",
   "message.texasbar.no_bar": "Здесь больше нет бара.",
   "message.texasbar.new_order": "%s заказывает: %s",
   "message.texasbar.served": "Подано: %s  +$%s (чаевые $%s)",

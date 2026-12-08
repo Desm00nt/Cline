@@ -2,7 +2,9 @@ package com.texasbar.event;
 
 import com.texasbar.TexasBarMod;
 import com.texasbar.bar.BarManager;
+import com.texasbar.command.TexasBarCommand;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -15,6 +17,11 @@ public class ServerEvents {
             return;
         }
         BarManager.tickLevel(serverLevel);
+    }
+
+    @SubscribeEvent
+    public static void registerCommands(RegisterCommandsEvent event) {
+        TexasBarCommand.register(event.getDispatcher());
     }
 
     private ServerEvents() {

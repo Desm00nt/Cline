@@ -31,9 +31,9 @@
   "entity.texasbar.staff.cook": "%s the Cook",
   "entity.texasbar.staff.waiter": "%s the Waiter",
   "entity.texasbar.staff.bouncer": "%s the Bouncer",
-  "entity.texasbar.rowdy": "Rowdy! Right-click to throw out",
-  "entity.texasbar.customer.arriving": "%s is heading to the bar",
-  "entity.texasbar.customer.wants": "%s wants: %s ($%s)",
+  "entity.texasbar.rowdy": "Rowdy! (RMB)",
+  "entity.texasbar.customer.arriving": "%s is coming",
+  "entity.texasbar.customer.wants": "%s: %s $%s",
   "entity.texasbar.customer.party": "%s is having a good time",
   "entity.texasbar.customer.leaving": "%s is leaving",
 
@@ -42,6 +42,8 @@
   "gui.texasbar.withdraw": "Withdraw all",
   "gui.texasbar.open": "Open",
   "gui.texasbar.closed": "Closed",
+  "gui.texasbar.toggle_open": "Currently open. Click to close the bar",
+  "gui.texasbar.toggle_closed": "Currently closed. Click to open the bar",
   "gui.texasbar.cost": "Cost: $%s",
   "gui.texasbar.maxed": "Maxed out",
 
@@ -67,6 +69,8 @@
 
   "message.texasbar.bar_opened": "Your Texas bar is open for business!",
   "message.texasbar.bar_closed": "The bar has been closed.",
+  "message.texasbar.bar_built": "The bar is built! The counter is three blocks in front of you. Right-click it to open the menu.",
+  "message.texasbar.build_failed": "Could not place the bar counter",
   "message.texasbar.no_bar": "There is no bar here anymore.",
   "message.texasbar.new_order": "%s orders %s",
   "message.texasbar.served": "Served: %s  +$%s (tips $%s)",
