@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "texasbar:whiskey" },
+    { "item": "texasbar:beer" },
+    { "item": "minecraft:sugar" }
+  ],
+  "result": { "item": "texasbar:texas_tea", "count": 1 }
+}

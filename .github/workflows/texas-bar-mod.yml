@@ -1,0 +1,50 @@
+name: Build Texas Bar mod
+
+on:
+  push:
+    paths:
+      - 'texas-bar-mod/**'
+      - '.github/workflows/texas-bar-mod.yml'
+  pull_request:
+    paths:
+      - 'texas-bar-mod/**'
+      - '.github/workflows/texas-bar-mod.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: texas-bar-mod-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build (Forge 1.20.1)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: texas-bar-mod
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+          cache-dependency-path: texas-bar-mod
+
+      - name: Build mod
+        run: ./gradlew build --no-daemon --console=plain --stacktrace -Dorg.gradle.jvmargs=-Xmx3G
+
+      - name: Upload mod jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: texasbar-mod-${{ github.sha }}
+          path: texas-bar-mod/build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 14
